@@ -57,10 +57,10 @@
                           (eq major-mode term-mode)
                           (funcall predicate buf))))
                      (buffer-list)))
+         (candidates (mapcar (lambda (buf) `(,(buffer-name buf) . ,buf)) all-terms))
          (target-term (if (cadr all-terms) ; at least 2 items
-                           (completing-read
-                            "Switch to term:"
-                            (mapcar (lambda (buf) `(,(buffer-name buf) . ,buf)) all-terms))
+                          (let ((key (completing-read "Switch to term:" candidates)))
+                            (cdr (assoc key candidates)))
                          (car all-terms)))) ; 0 or 1 item
     (switch-to-buffer
      (or target-term
