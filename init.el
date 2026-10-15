@@ -561,7 +561,9 @@ not be synced across machines.")
 
 (use-package forge
   ;; To store GitHub token in macOS keychain per `auth-source' config below:
-  ;; 0. Create token at https://github.com/settings/tokens
+  ;; 0. Create classic token with repo, user, read:org scopes at
+  ;;    https://github.com/settings/tokens (see
+  ;;    https://docs.magit.vc/forge/Setup-for-Githubcom.html)
   ;; 1. Open Keychain Access
   ;; 2. Create new password item
   ;; 3. Make sure it's recognized as an Internet password by entering
