@@ -719,9 +719,9 @@ not be synced across machines.")
   :ensure nil
   :config
   (defun objective-c-file-p ()
-    (let ((ext (file-name-extension buffer-file-name)))
-     (and buffer-file-name
-          (or (string= ext "m")
+    (let ((ext (and buffer-file-name (file-name-extension buffer-file-name))))
+     (and (or (not ext)
+              (string= ext "m")
               (string= ext "mm"))
           (re-search-forward "@interface\\|@implementation"
                              magic-mode-regexp-match-limit t))))
