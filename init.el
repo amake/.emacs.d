@@ -413,7 +413,7 @@ not be synced across machines.")
   :mode (("\\.mjs\\'" . js-mode)
          ("\\.cjs\\'" . js-mode))
   :ensure-system-package ((npm . npm11)
-                          (typescript-language-server . "sudo npm install -g typescript-language-server")
+                          typescript-language-server
                           (tsserver . "sudo npm install -g typescript"))
   :hook (js-mode . lsp-deferred)
   :custom
@@ -977,8 +977,7 @@ not be synced across machines.")
 
 (use-package typescript-mode
   :after edit-string
-  :ensure-system-package ((npm . npm11)
-                          (typescript-language-server . "sudo npm install -g typescript-language-server"))
+  :ensure-system-package typescript-language-server
   :bind (:map typescript-mode-map
               ;; Alternate binding to avoid clobber via `edit-string-at-point'
               ("C-c C-'" . typescript-convert-to-template)
@@ -1293,8 +1292,7 @@ not be synced across machines.")
 (use-package cmake-mode)
 
 (use-package yaml-mode
-  :ensure-system-package ((npm . npm11)
-                          (yaml-language-server . "sudo npm install -g yaml-language-server"))
+  :ensure-system-package yaml-language-server
   :hook ((yaml-mode . lsp-deferred)
          (yaml-mode . flyspell-prog-mode))
   :config
@@ -1323,8 +1321,7 @@ not be synced across machines.")
   :after lsp-mode
   :mode ("\\.arb\\'" . json-mode)
   :bind (:map js-mode-map ("M-." . nil))
-  :ensure-system-package ((npm . npm11)
-                          (vscode-json-languageserver . "sudo npm install -g vscode-json-languageserver"))
+  :ensure-system-package (vscode-json-language-server . vscode-langservers-extracted)
   :hook (json-mode . lsp-deferred))
 
 (use-package vterm
